@@ -32,3 +32,16 @@ You may yet need any or all of the below:
 13. I recommend additionally installing [Django-Extensions](https://github.com/django-extensions/django-extensions).  It has some super useful tools in it - most importantly for me, `shell_plus`, a Python interpreter for Django projects that lets you use your models and experiment without having to go to the trouble of importing stuff.
 
 You will find that the dependencies have dependencies which have dependencies.  Racks on racks of dependencies.  For a full list of all the apps, packages, etc. expressly installed on a clean, shiny, brand-new Ubuntu virtual machine in order to make it run this code, see [fulldep.txt](https://github.com/maxvonhippel/OSMHistoryServer/blob/master/fulldep.txt) in the repo.
+
+I used a bunch of online tutorials to get started. Here are the ones I found most helpful.
+
+1. [Official Model API](https://docs.djangoproject.com/en/1.10/ref/contrib/gis/model-api/)
+2. [Official GeoDjango Installation docs](https://docs.djangoproject.com/en/1.10/ref/contrib/gis/install/)
+3. [A Guide to Testing in Django](http://toastdriven.com/blog/2011/apr/10/guide-to-testing-in-django/)
+4. [Introduction to PostGIS](http://www.bostongis.com/?content_name=postgis_tut01)
+5. [Howto install Postgresql and PostGIS on Ubuntu Trusty 14.04 with secure tunnel for connections](http://www.saintsjd.com/2014/08/13/howto-install-postgis-on-ubuntu-trusty.html)
+
+A few tips:
+
+1. You need to enable all the extensions for the GIS stuff and the extension for `hstore` in PSQL.
+2. Either put your `virtualenv` in the directory of your Django project, or put both in a folder which contains nothing else, so you don't accidentally delete your `virtualenv` later on as I may have done.
