@@ -1,1 +1,3 @@
-Welcome to the OSMHistoryServer wiki!
+Welcome to the OSMHistoryServer wiki!  OSMHistoryServer is a server that interfaces with the web-based data visualization client illustrated in [NepalOSMHistory](https://github.com/maxvonhippel/NepalOSMHistory).  The OSMHistoryServer API was designed by Sazal, and Max wrote the code.  It is a collaboration between the Dartmouth Dickey Center and Kathmandu Living Labs.
+
+This wiki, like this project, is a work in progress.  Unfortunately GitHub does not allow pull requests on wikis at this time.  That said, if you would like to improve the wiki, contact us and we will work with you to do so.  If you feel that some crucial information is missing let us know!
