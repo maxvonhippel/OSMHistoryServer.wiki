@@ -5,6 +5,8 @@
 
 ##Python Packages to install with Pip
 
+Note that the versions are just to clarify on what versions the code is known to work.  Newer versions are certainly more than likely to still work, and if something breaks, we will work to fix it.
+
 * Django (1.9)
 * django-hstore (1.4.2)
 * osmium (2.9.0)
@@ -12,6 +14,7 @@
 * pytz (2017.7)
 * setuptools (28.8.0)
 * wheel (0.30.0a0)
+* python-dateutil (2.6.0)
 
 ##If that doesn't do it for you ...
 
