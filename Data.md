@@ -5,4 +5,4 @@ As of 5 November 2016, if you count each version of each feature as unique, the 
  * 18,423,892 relations
  * 713,390,264 ways
 
-Running my import Django Base Command in a VirtualBox Ubuntu 16.0.4 virtual machine on a Windows 10 host box, I was able to parse all of Nepal to PostGIS in about 1 week.  I am sure there must be more efficient ways to do this than the way I did it, so if you have a better solution, please let me know!
+Running my import Django Base Command in a VirtualBox Ubuntu 16.0.4 virtual machine on a Windows 10 host box, I was able to parse all of Nepal to PostGIS in about 2 weeks.  I am sure there must be more efficient ways to do this than the way I did it, so if you have a better solution, please let me know!  (The history-splitter tool requires outdated dependencies and was not a viable solution for us, which is why we build a new solution.)
