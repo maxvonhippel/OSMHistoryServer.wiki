@@ -15,7 +15,7 @@ Note that the versions are just to clarify on what versions the code is known to
 * setuptools (28.8.0)
 * wheel (0.30.0a0)
 * python-dateutil (2.6.0)
-* django-debug-toolbar (1.6)
+* django-debug-toolbar (1.6) - haven't gotten this one to work yet, but I plan to use it
 
 ##If that doesn't do it for you ...
 
