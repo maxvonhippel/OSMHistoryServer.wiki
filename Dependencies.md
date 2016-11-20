@@ -16,7 +16,7 @@ Note that the versions are just to clarify on what versions the code is known to
 * wheel (0.30.0a0)
 * python-dateutil (2.6.0)
 * django-debug-toolbar (1.6)
-* django-debug-panel (0.7.2)
+* django-debug-panel (0.7.2) - works with [Chrome plugin](https://chrome.google.com/webstore/detail/django-debug-panel/nbiajhhibgfgkjegbnflpdccejocmbbn)
 
 ##If that doesn't do it for you ...
 
