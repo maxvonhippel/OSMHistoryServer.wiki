@@ -17,6 +17,7 @@ Note that the versions are just to clarify on what versions the code is known to
 * python-dateutil (2.6.0)
 * django-debug-toolbar (1.6)
 * django-debug-panel (0.7.2) - works with [Chrome plugin](https://chrome.google.com/webstore/detail/django-debug-panel/nbiajhhibgfgkjegbnflpdccejocmbbn)
+* johnny-cache (1.4)
 
 ##If that doesn't do it for you ...
 
