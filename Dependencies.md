@@ -50,3 +50,8 @@ A few tips:
 
 1. You need to enable all the extensions for the GIS stuff and the extension for `hstore` in PSQL.
 2. Either put your `virtualenv` in the directory of your Django project, or put both in a folder which contains nothing else, so you don't accidentally delete your `virtualenv` later on as I may have done.
+3. To enable Django Caching:
+
+````BASH
+python manage.py createcachetable
+````
