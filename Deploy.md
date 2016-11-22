@@ -12,3 +12,5 @@ To run the server:
 ````BASH
 uwsgi geodjango.ini
 ````
+
+I still have zero clue how to use the views from an outside computer.  I'm working on it.
