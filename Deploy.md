@@ -10,7 +10,6 @@ sudo aptitude upgrade
 # aptitude: type Y to say yes when prompted.  Can take a while.
 # now we get gunicorn for our public http server: http://gunicorn.org
 pip install gunicorn
-sudo aptitude install python-dev
 pip install setproctitle
 sudo chmod u+x bin/gunicorn_start
 bin/gunicorn_start
