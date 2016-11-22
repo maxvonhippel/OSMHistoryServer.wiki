@@ -15,3 +15,8 @@ sudo chmod u+x gunicorn_start
 venv/bin/gunicorn_start
 ````
 You can see more setup information [here](http://michal.karzynski.pl/blog/2013/06/09/django-nginx-gunicorn-virtualenv-supervisor/)
+
+To use the script and start the server, from the project dir:
+````BASH
+./gunicorn_start.sh
+````
