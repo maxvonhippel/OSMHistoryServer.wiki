@@ -11,8 +11,7 @@ sudo aptitude upgrade
 # now we get gunicorn for our public http server: http://gunicorn.org
 pip install gunicorn
 pip install setproctitle
-cp gunicorn_start.sh venv/bin/gunicotn_start
-sudo chmod u+x venv/bin/gunicorn_start
+sudo chmod u+x gunicorn_start
 venv/bin/gunicorn_start
 ````
 You can see more setup information [here](http://michal.karzynski.pl/blog/2013/06/09/django-nginx-gunicorn-virtualenv-supervisor/)
