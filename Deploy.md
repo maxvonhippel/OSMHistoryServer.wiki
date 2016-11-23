@@ -47,7 +47,7 @@ python manage.py runserver 0.0.0.0:8000 # but this is less interesting because w
 
 Then on another machine on the same network, open a web browser and navigate to the ip around in `hostname -I` (in this case we use the example of 192.168.1.25).
 
-> https://192.168.1.25:8080/usernames # for gunicorn, or http:// for runserver
+> http://192.168.1.25:8080/usernames # https will not work
 
 We need a domain name so we can serve the internet.  More on that is documented [here](https://www.digitalocean.com/community/tutorials/how-to-set-up-a-host-name-with-digitalocean).  Let's assume we have the domain name (www.) *yourdomain.tld*.  To get and set up a domain name, go [here](https://www.digitalocean.com/community/tutorials/how-to-set-up-a-host-name-with-digitalocean).
 
