@@ -4,13 +4,11 @@ In order to deploy the server to the big bad world, you must do the following.
 cd OSMHistoryServer
 # source (whatever you named your virtual env)/bin/activate 
 source venv/bin/activate
-pip install uwsgi
+pip install gunicorn
+sudo -s
+nginx=stable # use nginx=development for latest development version
+add-apt-repository ppa:nginx/$nginx
+apt-get update
+apt-get install nginx
 ````
-You can see more setup information [here](http://uwsgi-docs.readthedocs.io/en/latest/tutorials/Django_and_nginx.html)
-
-To run the server:
-````BASH
-uwsgi geodjango.ini
-````
-
-I still have zero clue how to use the views from an outside computer.  I'm working on it.
+See more [here](https://gist.github.com/Atem18/4696071)
