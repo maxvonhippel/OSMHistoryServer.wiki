@@ -61,20 +61,18 @@ dnsdomainname
 ````
 More [here](https://www.cyberciti.biz/faq/find-my-linux-machine-name/).
 
-Next we need to edit nginx.conf.  Open the file (it's in the main project directory) and edit as follows:
-
-1. Change server_name to your hostname.
-2. Change .domain.ltd to your domain name.
-3. Change ip.address to your global ip address.
-4. Edit any other settings however you'd like.
+Next we need to edit nginx.conf.  Open the file (it's in the main project directory) and edit it to use your local ip and project paths (for `location /static/` and `location /`, where in the examples kll is the user and geodjango is the project name).
 
 More information on this file can be found [here](https://gist.github.com/Atem18/4696071).
 
 Next,
 ````BASH
-sudo mv /path/to/your/project/nginx.conf /etc/nginx/sites-enabled/
-sudo /etc/init.d/nginx restart
-gunicorn geodjango.wsgi:app
+# cd (whatever you named your project dir)
+sudo mv nginx.conf /etc/nginx/sites-enabled/
+sudo ln -s /etc/nginx/sites-available/geodjango /etc/nginx/sites-enabled
+sudo nginx -t # test the conf file
+sudo systemctl restart nginx
+sudo ufw allow 'Nginx Full'
 ````
 
 ... and you're good to go!  The server should now be available to the entire internet.  For example, 
