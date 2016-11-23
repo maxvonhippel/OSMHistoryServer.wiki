@@ -75,10 +75,6 @@ sudo ufw allow 'Nginx Full'
 sudo systemctl restart nginx
 ````
 
-... and you're good to go!  The server should now be available to the entire internet.  For example, 
+Not sure what happens next.
 
-> http://www.yourdomain.com/usernames
-
-... should return the http object with the Javascript variable containing all the usernames in the database.
-
-Complete citations: [1](https://gist.github.com/Atem18/4696071), [2](https://github.com/DigitalOcean-User-Projects/Articles-and-Tutorials/blob/master/set_hostname_fqdn_on_ubuntu_centos.md), [3](https://www.digitalocean.com/community/tutorials/how-to-set-up-a-host-name-with-digitalocean), [4](https://github.com/sosedoff/pgweb/wiki/Usage), [5](https://github.com/KathmanduLivingLabs/ifrc-map-serverside)
+Complete citations: [1](https://gist.github.com/Atem18/4696071), [2](https://github.com/DigitalOcean-User-Projects/Articles-and-Tutorials/blob/master/set_hostname_fqdn_on_ubuntu_centos.md), [3](https://www.digitalocean.com/community/tutorials/how-to-set-up-a-host-name-with-digitalocean), [4](https://github.com/sosedoff/pgweb/wiki/Usage), [5](https://github.com/KathmanduLivingLabs/ifrc-map-serverside), [6](http://www.apreche.net/complete-single-server-django-stack-tutorial/comment-page-1/)
