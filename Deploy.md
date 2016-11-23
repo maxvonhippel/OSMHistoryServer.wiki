@@ -29,12 +29,16 @@ sudo ufw allow 8000
 
 See more [here](https://gist.github.com/Atem18/4696071).  
 
-Now, if you are running your server from inside a virtual machine, you need to change its network settings to bridged.  See more [here](http://www.howtogeek.com/122641/how-to-forward-ports-to-a-virtual-machine-and-use-it-as-a-server/).
+Now, if you are running your server from inside a virtual machine, you need to change its network settings to bridged.  See more [here](http://www.howtogeek.com/122641/how-to-forward-ports-to-a-virtual-machine-and-use-it-as-a-server/).  You will probably also have to configure a port in the host firewall settings: [Windows 10](https://msdn.microsoft.com/en-us/library/ms175043.aspx), [mac OS](http://www.macworld.co.uk/how-to/mac-software/how-open-specific-ports-in-os-x-1010-firewall-3616405/).
 
 You should now be able to run the server so that it is locally accessible to any other machines on the same LAN like this:
 
 ````BASH
+# at this point you are probably in the root of your virtualenv, so switch to the user you started with, e.g.:
+su kll
 # cd (whatever you named your project dir)
+# then go back into the virtual env
+source venv/bin/activate # (or whatever-you-named-yourse/bin/activate)
 hostname -I # returns your local ip, e.g. 192.168.1.25
 gunicorn geodjango.wsgi -b 0.0.0.0:8000
 # OR,
@@ -43,7 +47,7 @@ python manage.py runserver 0.0.0.0:8000 # but this is less interesting because w
 
 Then on another machine on the same network, open a web browser and navigate to the ip around in `hostname -I` (in this case we use the example of 192.168.1.25).
 
-> https://192.168.1.25:8080/usernames
+> https://192.168.1.25:8080/usernames # for gunicorn, or http:// for runserver
 
 We need a domain name so we can serve the internet.  More on that is documented [here](https://www.digitalocean.com/community/tutorials/how-to-set-up-a-host-name-with-digitalocean).  Let's assume we have the domain name (www.) *yourdomain.tld*.  To get and set up a domain name, go [here](https://www.digitalocean.com/community/tutorials/how-to-set-up-a-host-name-with-digitalocean).
 
