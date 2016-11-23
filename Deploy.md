@@ -71,8 +71,8 @@ Next,
 sudo mv nginx.conf /etc/nginx/sites-enabled/
 sudo ln -s /etc/nginx/sites-available/geodjango /etc/nginx/sites-enabled
 sudo nginx -t # test the conf file
-sudo systemctl restart nginx
 sudo ufw allow 'Nginx Full'
+sudo systemctl restart nginx
 ````
 
 ... and you're good to go!  The server should now be available to the entire internet.  For example, 
