@@ -1,4 +1,17 @@
+To begin with, you should be able to run your server so that it is accessible from the machine that is running it like this:
+
+````BASH
+# cd (whatever you named your project dir)
+python manage.py runserver
+````
+And then access it over any web browser on the same machine
+
+> http://127.0.0.1:8000/usernames
+
+... etc.
+
 In order to deploy the server to the big bad world, you must do the following.
+
 ````BASH
 # cd (whatever you named your project dir)
 cd OSMHistoryServer
@@ -11,8 +24,28 @@ add-apt-repository ppa:nginx/$nginx
 apt-get update
 apt-get install nginx
 source venv/bin/activate
+sudo ufw allow 8000
 ````
-See more [here](https://gist.github.com/Atem18/4696071).  At this point, we need a domain name so we can serve the internet.  More on that is documented [here](https://www.digitalocean.com/community/tutorials/how-to-set-up-a-host-name-with-digitalocean).  Let's assume we have the domain name (www.) *yourdomain.tld*.  To get and set up a domain name, go [here](https://www.digitalocean.com/community/tutorials/how-to-set-up-a-host-name-with-digitalocean).
+
+See more [here](https://gist.github.com/Atem18/4696071).  
+
+Now, if you are running your server from inside a virtual machine, you need to change its network settings to bridged.  See more [here](http://www.howtogeek.com/122641/how-to-forward-ports-to-a-virtual-machine-and-use-it-as-a-server/).
+
+You should now be able to run the server so that it is locally accessible to any other machines on the same LAN like this:
+
+````BASH
+# cd (whatever you named your project dir)
+hostname -I # returns your local ip, e.g. 192.168.1.25
+gunicorn geodjango.wsgi -b 0.0.0.0:8000
+# OR,
+python manage.py runserver 0.0.0.0:8000 # but this is less interesting because we plan to use gunicorn 
+````
+
+Then on another machine on the same network, open a web browser and navigate to the ip around in `hostname -I` (in this case we use the example of 192.168.1.25).
+
+> https://192.168.1.25:8080/usernames
+
+We need a domain name so we can serve the internet.  More on that is documented [here](https://www.digitalocean.com/community/tutorials/how-to-set-up-a-host-name-with-digitalocean).  Let's assume we have the domain name (www.) *yourdomain.tld*.  To get and set up a domain name, go [here](https://www.digitalocean.com/community/tutorials/how-to-set-up-a-host-name-with-digitalocean).
 
 To find hostname:
 ````BASH
