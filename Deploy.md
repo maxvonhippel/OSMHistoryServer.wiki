@@ -47,6 +47,17 @@ Then on another machine on the same network, open a web browser and navigate to 
 
 > http://192.168.1.25:8080/usernames # https will not work
 
+This also lets you access your Django views from Javascript or other languages.  For example, to get an httpresponse() containing a Javascript array of usernames (see the views.py):
+
+````JAVASCRIPT
+// try to connect to server
+var usernames = [];
+$.get( "http://192.168.1.25:8000/usernames/")
+.done(function( data ) {
+    	usernames = data;
+});
+````
+
 We need a domain name so we can serve the internet.  More on that is documented [here](https://www.digitalocean.com/community/tutorials/how-to-set-up-a-host-name-with-digitalocean).  Let's assume we have the domain name (www.) *yourdomain.tld*.  To get and set up a domain name, go [here](https://www.digitalocean.com/community/tutorials/how-to-set-up-a-host-name-with-digitalocean).
 
 To find hostname:
@@ -65,17 +76,20 @@ Next we need to install [PGWEB](https://github.com/sosedoff/pgweb/wiki/Usage).  
 wget https://github.com/sosedoff/pgweb/releases/download/v0.9.6/pgweb_linux_amd64.zip # or whatever latest version is
 ````
 
-##Under Construction
-
-From here onward, stuff does not work.  Basically, the rest of the document contains my notes, as I try to figure this out myself.  Once I do get it all figured out, the document will be edited accordingly.  So if it doesn't work ... well, it doesn't work.  Don't expect it to work.  After this.
-
-
 Unzip and put the executable in your project dir, and rename it to "pgweb".  Then, in your project dir:
 
 ````BASH
-$ ./pgweb --host 0.0.0.0 --port 8080 --user kll --db nepaldata --bind pgwebaddress --listen pgwebport
-# (with your username instead of kll, & your database instead of nepaldata)
+$ ./pgweb --host 0.0.0.0 --port 5432 --user kll --db nepaldata ---pass=yourpassword --bind 0.0.0.0 --listen 8001
+# (with your username instead of kll, & your database instead of nepaldata, & your password, etc)
 ````
+
+Then you can see all sorts of cool stuff on any machine on the LAN at:
+
+> http://192.168.1.25:8001 
+
+Except put the local ip of your server instead of 192.168.1.25, as we discussed previously.
+
+## Under Construction
 
 We are going to eventually use nginx.
 ````BASH
