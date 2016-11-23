@@ -1,3 +1,5 @@
+My project dir is called geodjango.  If you cloned this, yours is probably called OSMHistoryServer.  So if you see me doing something in geodjango/geodjango, on your system, it's probably OSMHistoryServer/geodjango.  Just to be clear.
+
 To begin with, you should be able to run your server so that it is accessible from the machine that is running it like this:
 
 ````BASH
@@ -18,11 +20,6 @@ cd OSMHistoryServer
 # source (whatever you named your virtual env)/bin/activate 
 source venv/bin/activate
 pip install gunicorn
-sudo -s
-nginx=stable # use nginx=development for latest development version
-add-apt-repository ppa:nginx/$nginx
-apt-get update
-apt-get install nginx
 source venv/bin/activate
 sudo ufw allow 8000
 ````
@@ -36,11 +33,12 @@ You should now be able to run the server so that it is locally accessible to any
 ````BASH
 # at this point you are probably in the root of your virtualenv, so switch to the user you started with, e.g.:
 su kll
-# cd (whatever you named your project dir)
 # then go back into the virtual env
 source venv/bin/activate # (or whatever-you-named-yourse/bin/activate)
 hostname -I # returns your local ip, e.g. 192.168.1.25
 gunicorn geodjango.wsgi -b 0.0.0.0:8000
+# OR,
+gunicorn geodjango.wsgi:application -b 0.0.0.0:8000
 # OR,
 python manage.py runserver 0.0.0.0:8000 # but this is less interesting because we plan to use gunicorn 
 ````
@@ -61,6 +59,33 @@ dnsdomainname
 ````
 More [here](https://www.cyberciti.biz/faq/find-my-linux-machine-name/).
 
+Next we need to install [PGWEB](https://github.com/sosedoff/pgweb/wiki/Usage).  See installation instructions [here](https://github.com/sosedoff/pgweb/wiki/Installation).
+
+````BASH
+wget https://github.com/sosedoff/pgweb/releases/download/v0.9.6/pgweb_linux_amd64.zip # or whatever latest version is
+````
+
+##Under Construction
+
+From here onward, stuff does not work.  Basically, the rest of the document contains my notes, as I try to figure this out myself.  Once I do get it all figured out, the document will be edited accordingly.  So if it doesn't work ... well, it doesn't work.  Don't expect it to work.  After this.
+
+
+Unzip and put the executable in your project dir, and rename it to "pgweb".  Then, in your project dir:
+
+````BASH
+$ ./pgweb --host 0.0.0.0 --port 8080 --user kll --db nepaldata --bind pgwebaddress --listen pgwebport
+# (with your username instead of kll, & your database instead of nepaldata)
+````
+
+We are going to eventually use nginx.
+````BASH
+sudo -s
+nginx=stable # use nginx=development for latest development version
+add-apt-repository ppa:nginx/$nginx
+apt-get update
+apt-get install nginx
+source venv/bin/activate
+````
 Next we need to edit nginx.conf.  Open the file (it's in the main project directory) and edit it to use your local ip and project paths (for `location /static/` and `location /`, where in the examples kll is the user and geodjango is the project name).
 
 More information on this file can be found [here](https://gist.github.com/Atem18/4696071).
