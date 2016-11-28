@@ -123,4 +123,4 @@ At this point I have everything I need installed, but my database is not yet set
 pg_dump nepaldata > nepaldatabackup
 ````
 
-Ok, so unfortunately this tutorial/article/thing will not cover how to set up and populate the database from scratch (though it's not all that difficult to do with our code, as you can see in the base commands).  That said, we will go through the setup with our backup file.  You can download our backup file [here] and follow along.
+Ok, so unfortunately this tutorial/article/thing will not cover how to set up and populate the database from scratch (though it's not all that difficult to do with our code, as you can see in the base commands).  That said, we will go through the setup with our backup file.  You can download our backup file [here](https://drive.google.com/file/d/0B6mkA2w0zVaeTTRNbzhYRERjVk0/view?usp=sharing) and follow along.
