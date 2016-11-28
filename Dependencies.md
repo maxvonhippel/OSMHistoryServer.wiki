@@ -20,6 +20,7 @@ Note that the versions are just to clarify on what versions the code is known to
 * johnny-cache (1.4)
 * django-cors-headers (1.3.1)
 * futures (3.0.5)
+* gunicorn (19.6.0)
 
 ##If that doesn't do it for you ...
 
@@ -38,6 +39,7 @@ You may yet need any or all of the below:
 11. [bin-utils, KingChaos, psycopg2, etc](https://docs.djangoproject.com/en/1.10/ref/contrib/gis/install/) - A bunch of stuff that's explained better in the official docs than I'd be likely to manage here.
 12. Probably some other garbage I don't even remember, I guess it'll become evident when your terminal yells at you that you're missing something.  Good luck.
 13. I recommend additionally installing [Django-Extensions](https://github.com/django-extensions/django-extensions).  It has some super useful tools in it - most importantly for me, `shell_plus`, a Python interpreter for Django projects that lets you use your models and experiment without having to go to the trouble of importing stuff.
+14. [NGINX](http://nginx.org/) for the server.
 
 You will find that the dependencies have dependencies which have dependencies.  Racks on racks of dependencies.  For a full list of all the apps, packages, etc. expressly installed on a clean, shiny, brand-new Ubuntu virtual machine in order to make it run this code, see [fulldep.txt](https://github.com/maxvonhippel/OSMHistoryServer/blob/master/fulldep.txt) in the repo.
 
@@ -53,3 +55,5 @@ A few tips:
 
 1. You need to enable all the extensions for the GIS stuff and the extension for `hstore` in PSQL.
 2. Either put your `virtualenv` in the directory of your Django project, or put both in a folder which contains nothing else, so you don't accidentally delete your `virtualenv` later on as I may have done.
+
+Check out the [basic setup tutorial](https://github.com/maxvonhippel/OSMHistoryServer/wiki/Basic-Setup-Tutorial) for more.
