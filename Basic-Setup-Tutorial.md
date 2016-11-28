@@ -108,6 +108,9 @@ cd ..
 export HISTCONTROL=ignoredups:erasedups 
 shopt -s histappend
 export PROMPT_COMMAND="${PROMPT_COMMAND:+$PROMPT_COMMAND$'\n'}history -a; history -c; history -r"
+# to serve the client
+pip install gunicorn
+sudo apt-get install nginx
 ````
 
 You can learn more about swapfiles [here](http://stackoverflow.com/questions/24455238/lxml-installation-error-ubuntu-14-04-internal-compiler-error), and you can read about bash history [here](http://unix.stackexchange.com/a/1292/181623).
