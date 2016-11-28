@@ -110,6 +110,7 @@ shopt -s histappend
 export PROMPT_COMMAND="${PROMPT_COMMAND:+$PROMPT_COMMAND$'\n'}history -a; history -c; history -r"
 # to serve the client
 pip install gunicorn
+sudo systemctl stop apache2.service
 sudo apt-get install nginx
 ````
 
