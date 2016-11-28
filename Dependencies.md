@@ -19,6 +19,7 @@ Note that the versions are just to clarify on what versions the code is known to
 * django-debug-panel (0.7.2) - works with [Chrome plugin](https://chrome.google.com/webstore/detail/django-debug-panel/nbiajhhibgfgkjegbnflpdccejocmbbn)
 * johnny-cache (1.4)
 * django-cors-headers (1.3.1)
+* futures (3.0.5)
 
 ##If that doesn't do it for you ...
 
