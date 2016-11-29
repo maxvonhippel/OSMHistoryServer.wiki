@@ -159,6 +159,18 @@ cd postgis-2.3.1
 ./configure 
 make 
 sudo make install
+# get pgrouting
+sudo apt-get install libcgal-dev
+apt-get install python-sphinx
+cd ..
+git clone git://github.com/pgRouting/pgrouting.git pgrouting
+cd pgrouting
+mkdir build
+cd build
+cmake  ..
+# make could take a little while
+make
+sudo make install
 # configure db
 systemctl restart postgresql
 sudo ldconfig -v
@@ -167,6 +179,7 @@ psql
 # GIS extensions
 CREATE EXTENSION postgis;
 CREATE EXTENSION postgis_topology;
+CREATE EXTENSION pgrouting;
 \q
 createdb nepaldata;
 psql nepaldata < /shared/nepaldatabackup
@@ -178,3 +191,51 @@ psql nepaldata < /shared/nepaldatabackup
 You should get a lot of stuff that looks like this:
 
 ![](http://i.imgur.com/zEbWFO9.png)
+
+Ok, so when that finishes, while still in the postgres user, let's connect to our database and make sure it's all gucci.
+
+````BASH
+psql
+\connect nepaldata;
+\dt+
+````
+
+You should see this:
+
+````BASH
+                                    List of relations
+  Schema  |              Name               | Type  |  Owner   |    Size    | Description 
+----------+---------------------------------+-------+----------+------------+-------------
+ public   | auth_group                      | table | kll      | 0 bytes    | 
+ public   | auth_group_permissions          | table | kll      | 0 bytes    | 
+ public   | auth_permission                 | table | kll      | 8192 bytes | 
+ public   | auth_user                       | table | kll      | 8192 bytes | 
+ public   | auth_user_groups                | table | kll      | 0 bytes    | 
+ public   | auth_user_user_permissions      | table | kll      | 0 bytes    | 
+ public   | django_admin_log                | table | kll      | 8192 bytes | 
+ public   | django_content_type             | table | kll      | 8192 bytes | 
+ public   | django_migrations               | table | kll      | 16 kB      | 
+ public   | django_session                  | table | kll      | 8192 bytes | 
+ public   | osmhistorynepal_feature         | table | kll      | 2557 MB    | 
+ public   | osmhistorynepal_feature_members | table | kll      | 3136 kB    | 
+ public   | osmhistorynepal_member          | table | kll      | 3696 kB    | 
+ public   | spatial_ref_sys                 | table | postgres | 4360 kB    | 
+ topology | layer                           | table | postgres | 8192 bytes | 
+ topology | topology                        | table | postgres | 8192 bytes | 
+(16 rows)
+````
+
+Now let's make sure everything looks OK inside the tables.
+
+````BASH
+SELECT * FROM osmhistorynepal_feature LIMIT 1;
+````
+
+You should see something like this:
+
+````BASH
+ id | feature_id | version | changeset | uid  |   user    |                       point                        |       timestamp        |                                                                                    tags                                                                                    | feature_type 
+----+------------+---------+-----------+------+-----------+----------------------------------------------------+------------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------+--------------
+  1 |   26609018 |       1 |    238703 | 1399 | Gagravarr | 0101000020E6100000FC935396FC56554056B6B4BF58B23B40 | 2007-03-18 17:39:54+00 | "iata"=>"KTM", "icao"=>"VNKT", "name"=>"Tribhuvan", "type"=>"civil", "is_in"=>"Kathmandu,,Nepal", "place"=>"airport", "source"=>"Gagravarr_Airports", "aeroway"=>"airport" | node
+(1 row)
+````
