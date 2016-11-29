@@ -20,6 +20,7 @@ sudo apt-get install cmake cmake-curses-gui make libexpat1-dev zlib1g-dev libbz2
 sudo apt-get install libsparsehash-dev libboost-dev libboost-program-options-dev libgdal-dev libgeos++-dev libproj-dev doxygen graphviz
 sudo apt-get install libboost-all-dev
 # install osmium
+# I don't remember if this install worked or not, but it doesn't really matter
 sudo apt-get install libosmium-dev
 cd ..
 sudo apt-get install libboost-python-dev
@@ -121,6 +122,56 @@ At this point I have everything I need installed, but my database is not yet set
 ````BASH
 # on my already set up machine
 pg_dump nepaldata > nepaldatabackup
+# load it to google drive so I can share it with you, then sftp it into my droplet
+sftp root@<droplet ip> # use ssh key or password
+put nepaldatabackup
+# quit terminal
 ````
 
-Ok, so unfortunately this tutorial/article/thing will not cover how to set up and populate the database from scratch (though it's not all that difficult to do with our code, as you can see in the base commands).  That said, we will go through the setup with our backup file.  You can download our backup file [here](https://drive.google.com/file/d/0B6mkA2w0zVaeTTRNbzhYRERjVk0/view?usp=sharing) and follow along.
+Now I ssh into my droplet
+
+````BASH
+# use ssh key or password
+ssh root@<droplet ip>
+# share nepaldatabackup file with postgres user, etc
+mkdir /shared
+sudo chmod a+w /shared
+mv nepaldatabackup /shared/nepaldatabackup
+# get / update dependencies which apparently were not up to snuff :/
+cd libs
+sudo apt-get install postgresql-server-dev-9.5 # or whatever version
+# update geos, change to newest version, only if you're not already on it
+wget http://download.osgeo.org/geos/geos-3.6.0.tar.bz2
+bzip2 -d geos-3.6.0.tar.bz2
+tar -xvf geos-3.6.0.tar
+cd geos-3.6.0
+./configure
+make
+make check
+# if the test fails somehow, you should probably fix whatever is broken
+sudo make install
+cd ..
+# postGIS package is broken, so we have to re-compile from source
+# learned this the hard way when CREATE EXTENSION postgis failed 
+wget http://download.osgeo.org/postgis/source/postgis-2.3.1.tar.gz
+tar xvzf postgis-2.3.1.tar.gz 
+cd postgis-2.3.1 
+./configure 
+make 
+sudo make install
+# configure db
+systemctl restart postgresql
+sudo ldconfig -v
+su - postgres
+psql
+# GIS extensions
+CREATE EXTENSION postgis;
+CREATE EXTENSION postgis_topology;
+\q
+createdb nepaldata;
+psql nepaldata < /shared/nepaldatabackup
+# wait a really long time and hold your breath
+# you may have to upgrade to the second, $10/month tier in order to not run out of memory
+# if so, you can just downgrade as soon as you are done backing up the database
+````
+
