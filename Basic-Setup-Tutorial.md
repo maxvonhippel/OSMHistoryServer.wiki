@@ -177,4 +177,4 @@ psql nepaldata < /shared/nepaldatabackup
 
 You should get a lot of stuff that looks like this:
 
-<blockquote class="imgur-embed-pub" lang="en" data-id="zEbWFO9"><a href="//imgur.com/zEbWFO9">View post on imgur.com</a></blockquote><script async src="//s.imgur.com/min/embed.js" charset="utf-8"></script>
+![](http://i.imgur.com/zEbWFO9.png)
