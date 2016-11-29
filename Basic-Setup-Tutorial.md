@@ -175,3 +175,6 @@ psql nepaldata < /shared/nepaldatabackup
 # if so, you can just downgrade as soon as you are done backing up the database
 ````
 
+You should get a lot of stuff that looks like this:
+
+<blockquote class="imgur-embed-pub" lang="en" data-id="zEbWFO9"><a href="//imgur.com/zEbWFO9">View post on imgur.com</a></blockquote><script async src="//s.imgur.com/min/embed.js" charset="utf-8"></script>
