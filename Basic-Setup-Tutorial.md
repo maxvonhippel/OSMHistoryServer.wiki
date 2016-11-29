@@ -5,17 +5,16 @@ I created a fresh Ubuntu droplet on digital ocean with the bottom-of-the-line sp
 git clone https://github.com/maxvonhippel/
 cd OSMHistoryServer
 # install dependencies
-apt install python-pip
-pip install virtualenv
-pip install --upgrade pip
+apt install python3-pip
+pip3 install virtualenv
+pip3 install --upgrade pip
 # start a virtualenv
 virtualenv venv
 source venv/bin/activate
 # install more dependencies in venv
-apt install python3-pip
-pip3 install --upgrade pip
-pip3 install Django
-pip install django-hstore
+pip3 install Django==1.9 # 1.10 not yet stable
+pip3 install django-hstore
+pip3 install psycopg2
 # required dependencies for osmium
 sudo apt-get install cmake cmake-curses-gui make libexpat1-dev zlib1g-dev libbz2-dev
 # optional dependencies for osmium
@@ -43,18 +42,19 @@ sudo dd if=/dev/zero of=/swapfile bs=2048 count=1048576
 sudo mkswap /swapfile
 sudo swapon /swapfile
 # finally build pyosmium
-python setup.py build
+python3 setup.py build
+# if ^that^ doesn't work try with python instead of python3
 # get other dependencies
-pip install psycopg2
-pip install pytz
-pip install setuptools
-pip install wheel
-pip install python-dateutil
-pip install django-debug-toolbar
-pip install django-debug-panel
-pip install johnny-cache
-pip install django-cors-headers
-pip install futures
+pip3 install psycopg2
+pip3 install pytz
+pip3 install setuptools
+pip3 install wheel
+pip3 install python-dateutil
+pip3 install django-debug-toolbar
+pip3 install django-debug-panel
+pip3 install johnny-cache
+pip3 install django-cors-headers
+pip3 install futures
 # get dependencies for database
 sudo apt-get install binutils libproj-dev gdal-bin
 # GEOS
@@ -104,15 +104,14 @@ make
 sudo make install
 cd ..
 # other useful tools
-pip install psycopg2
-pip install django-extensions
+pip3 install django-extensions
 cd ..
 # make it so that all my history gets saved
 export HISTCONTROL=ignoredups:erasedups 
 shopt -s histappend
 export PROMPT_COMMAND="${PROMPT_COMMAND:+$PROMPT_COMMAND$'\n'}history -a; history -c; history -r"
 # to serve the client
-pip install gunicorn
+pip3 install gunicorn
 sudo systemctl stop apache2.service
 sudo apt-get install nginx
 ````
@@ -241,3 +240,7 @@ You should see something like this:
   1 |   26609018 |       1 |    238703 | 1399 | Gagravarr | 0101000020E6100000FC935396FC56554056B6B4BF58B23B40 | 2007-03-18 17:39:54+00 | "iata"=>"KTM", "icao"=>"VNKT", "name"=>"Tribhuvan", "type"=>"civil", "is_in"=>"Kathmandu,,Nepal", "place"=>"airport", "source"=>"Gagravarr_Airports", "aeroway"=>"airport" | node
 (1 row)
 ````
+
+Now let's make sure our Django is working.  Switch to root user and cd to root directory.
+````BASH
+cd OSMHistoryServer
