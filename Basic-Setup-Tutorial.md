@@ -242,5 +242,36 @@ You should see something like this:
 ````
 
 Now let's make sure our Django is working.  Switch to root user and cd to root directory.
+
 ````BASH
 cd OSMHistoryServer
+python3 manage.py shell_plus
+````
+
+You should now see something like this:
+
+````BASH
+# Shell Plus Model Imports
+from corsheaders.models import CorsModel
+from django.contrib.admin.models import LogEntry
+from django.contrib.auth.models import Group, Permission, User
+from django.contrib.contenttypes.models import ContentType
+from django.contrib.sessions.models import Session
+from osmhistorynepal.models import Feature, Member
+# Shell Plus Django Imports
+from django.utils import timezone
+from django.db.models import Avg, Case, Count, F, Max, Min, Prefetch, Q, Sum, When
+from django.core.urlresolvers import reverse
+from django.db import transaction
+from django.core.cache import cache
+from django.conf import settings
+Python 3.5.2 (default, Nov 17 2016, 17:05:23) 
+[GCC 5.4.0 20160609] on linux
+Type "help", "copyright", "credits" or "license" for more information.
+(InteractiveConsole)
+>>> 
+````
+
+Try the following:
+
+````
