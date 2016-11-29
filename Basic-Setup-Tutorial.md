@@ -12,7 +12,9 @@ pip install --upgrade pip
 virtualenv venv
 source venv/bin/activate
 # install more dependencies in venv
-pip install django==1.7
+apt install python3-pip
+pip3 install --upgrade pip
+pip3 install Django
 pip install django-hstore
 # required dependencies for osmium
 sudo apt-get install cmake cmake-curses-gui make libexpat1-dev zlib1g-dev libbz2-dev
