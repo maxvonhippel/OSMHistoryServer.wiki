@@ -319,3 +319,9 @@ Bravo!  We're ready to roll!
 
 ##Deploying The Server To The Big Bad Internet
 
+````BASH
+python3 manage.py collectstatic
+# answer yes when prompted
+# now let's test that it works
+python3 manage.py runserver 0.0.0.0:8080
+````
