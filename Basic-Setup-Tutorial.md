@@ -321,6 +321,7 @@ Bravo!  We're ready to roll!
 
 ````BASH
 python3 manage.py collectstatic
+mkdir geodjango/static/dailydata
 # answer yes when prompted
 # now let's test that it works
 python3 manage.py runserver 0.0.0.0:8080
