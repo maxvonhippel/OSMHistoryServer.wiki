@@ -334,3 +334,13 @@ Now on your local machine, open a web browser and navigate to:
 And you should see:
 
 > {"Health": 9, "Roads": 2512, "Mappers": 9465, "Education": 1, "Building": 22560}
+
+````BASH
+# control-c to stop server
+sudo ln -s nginx.conf /etc/nginx/sites-enabled/geodjango
+sudo nginx -t
+# any errors?  if not ...
+sudo systemctl restart nginx
+sudo ufw allow 'Nginx Full'
+gunicorn --bind 0.0.0.0:8001 geodjango.wsgi:application
+````
