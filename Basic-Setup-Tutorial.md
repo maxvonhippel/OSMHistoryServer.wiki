@@ -337,10 +337,18 @@ And you should see:
 
 ````BASH
 # control-c to stop server
+apt install aptitude
+aptitude update
+aptitude -y upgrade
 sudo ln -s nginx.conf /etc/nginx/sites-enabled/geodjango
 sudo nginx -t
 # any errors?  if not ...
 sudo systemctl restart nginx
 sudo ufw allow 'Nginx Full'
-python manage.py run_gunicorn 127.0.0.0:8001
+pip3 install -I gunicorn
+sudo -E gunicorn geodjango.wsgi:application -b 127.0.0.1:8001
 ````
+
+And verify that it's working again.
+
+> http://the ip of your droplet that you are ssh-ing into:8080/jsoncountry/
