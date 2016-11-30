@@ -274,4 +274,39 @@ Type "help", "copyright", "credits" or "license" for more information.
 
 Try the following:
 
+````BASH
+su - postgres
+psql
+\connect nepaldata
+GRANT ALL ON ALL TABLES IN SCHEMA public to root;
+GRANT ALL ON ALL SEQUENCES IN SCHEMA public to root;
+GRANT ALL ON ALL FUNCTIONS IN SCHEMA public to root;
+\q
+su - root
+cd OSMHistoryServer
+source venv/bin/activate
+python3 manage.py check
+python3 manage.py migrate
+python3 manage.py makemigrations
 ````
+
+When you run make migrations, you should get:
+
+````BASH
+No changes detected
+````
+
+Now let's make sure it worked!
+
+````BASH
+python3 manage.py shell_plus
+Feature.geoobjects.filter(version__gte=2).values('uid')[:2]
+````
+
+This should print:
+
+````BASH
+[{'uid': '10927'}, {'uid': '17497'}]
+````
+
+Bravo!  We're ready to roll!
