@@ -1,5 +1,7 @@
 I created a fresh Ubuntu droplet on digital ocean with the bottom-of-the-line specs - the lowest tier ($5 / month).  After ssh-ing into my droplet, I was able to completely setup the OSM History Server with the following commands.
 
+##Installing Dependencies & Project
+
 ````BASH
 # clone the repo
 git clone https://github.com/maxvonhippel/
@@ -118,7 +120,9 @@ sudo apt-get install nginx
 
 You can learn more about swapfiles [here](http://stackoverflow.com/questions/24455238/lxml-installation-error-ubuntu-14-04-internal-compiler-error), and you can read about bash history [here](http://unix.stackexchange.com/a/1292/181623).
 
-At this point I have everything I need installed, but my database is not yet set up or populated with data.  Luckily, I've done this before, so I can just [pg_dump](https://www.postgresql.org/docs/8.1/static/backup.html_ my old database and move it over.
+##Starting Database
+
+At this point I have everything I need installed, but my database is not yet set up or populated with data.  Luckily, I've done this before, so I can just [pg_dump](https://www.postgresql.org/docs/8.1/static/backup.html_ my old database and move it over.  You can get my dump file [here](https://drive.google.com/open?id=0B6mkA2w0zVaeTTRNbzhYRERjVk0) and follow along.  It contains all the nodes and a few of the ways, with full history data, from Nepal up until early November 2016.
 
 ````BASH
 # on my already set up machine
@@ -192,6 +196,8 @@ psql nepaldata < /shared/nepaldatabackup
 You should get a lot of stuff that looks like this:
 
 ![](http://i.imgur.com/zEbWFO9.png)
+
+##Making Sure It All Worked
 
 Ok, so when that finishes, while still in the postgres user, let's connect to our database and make sure it's all gucci.
 
@@ -310,3 +316,6 @@ This should print:
 ````
 
 Bravo!  We're ready to roll!
+
+##Deploying The Server To The Big Bad Internet
+
