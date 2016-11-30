@@ -325,3 +325,11 @@ python3 manage.py collectstatic
 # now let's test that it works
 python3 manage.py runserver 0.0.0.0:8080
 ````
+
+Now on your local machine, open a web browser and navigate to:
+
+> http://the ip of your droplet that you are ssh-ing into:8080/jsoncountry/
+
+And you should see:
+
+> {"Health": 9, "Roads": 2512, "Mappers": 9465, "Education": 1, "Building": 22560}
