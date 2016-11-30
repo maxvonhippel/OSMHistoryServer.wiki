@@ -342,5 +342,5 @@ sudo nginx -t
 # any errors?  if not ...
 sudo systemctl restart nginx
 sudo ufw allow 'Nginx Full'
-gunicorn --bind 0.0.0.0:8001 geodjango.wsgi:application
+python manage.py run_gunicorn 127.0.0.0:8001
 ````
