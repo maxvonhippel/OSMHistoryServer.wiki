@@ -352,3 +352,5 @@ sudo -E gunicorn geodjango.wsgi:application -b 127.0.0.1:8001
 And verify that it's working again.
 
 > http://the ip of your droplet that you are ssh-ing into:8080/jsoncountry/
+
+Now to run the server with the client, follow the instructions [here](https://github.com/maxvonhippel/NepalOSMHistory/wiki/Running-With-Server).
