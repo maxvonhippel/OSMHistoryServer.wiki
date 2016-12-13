@@ -24,6 +24,20 @@ import subprocess
 import re
 ````
 
+###I'm getting errors about submodules, libraries, and other imports and other random stuff for libraries I'm fairly sure I correctly installed and which worked previously.  What do I do?
+
+1) Make sure you are using the correct python.  If you installed the tools or whatever with pip3, then run Django stuff with python3.
+
+````BASH
+python3 manage.py runserver or shell_plus or some-base-command or whatever
+````
+
+2) Make sure you've entered tour `virtualenv`.
+
+````BASH
+source venv/bin/activate
+````
+
 ###How do I write REGEX's for my urls.py?
 
 No problemo, homie.  Check out [REGEXR](http://regexr.com/).  Probably my favorite free tool of any sort I've discovered in the last 3 months.
