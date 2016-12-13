@@ -32,7 +32,7 @@ import re
 python3 manage.py runserver or shell_plus or some-base-command or whatever
 ````
 
-2) Make sure you've entered tour `virtualenv`.
+2) Make sure you've entered your `virtualenv`.
 
 ````BASH
 source venv/bin/activate
