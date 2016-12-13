@@ -177,11 +177,13 @@ Good question.  Stumped me for a while.  Here you go.
 2) `cd` into the app directory.
 3)  Create the following directories and empty files in your app directory.
 
+````
 management
 ----|  __init__.py 
 ----|  commands
 ----|----| __init__.py
 ----|----| your-command-name.py
+````
 
 You can see an example of how to write a base command [here](https://github.com/maxvonhippel/OSMHistoryServer/blob/master/osmhistorynepal/management/commands/import.py).
 
