@@ -174,7 +174,9 @@ Or check out the `selection_statistics_view()` in [views.py](https://github.com/
 Good question.  Stumped me for a while.  Here you go.
 
 1) `cd` into your project directory.
+
 2) `cd` into the app directory.
+
 3)  Create the following directories and empty files in your app directory.
 
 ````
@@ -188,4 +190,5 @@ management
 You can see an example of how to write a base command [here](https://github.com/maxvonhippel/OSMHistoryServer/blob/master/osmhistorynepal/management/commands/import.py).
 
 4) Go into your settings.py and add the base command to the INSTALLED_APPS list.
+
 5) Fairly certain you might have to `collectstatic` again, and then you should be good to go.
